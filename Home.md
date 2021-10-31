@@ -1,0 +1,53 @@
+Evaluation of TCP-BBRv1 in Wireless Networks
+============================================
+
+This project aims to evaluate the performance of TCP-BBRv1 in wireless networks and is done as a part of CS415 Wireless Networks Course. 
+
+## Introduction of TCP-BBR
+TCP BBR (Bottleneck Bandwidth and Round-trip Propagation Time), created by Google and published in late 2016, is a congestion-based congestion control technique. Unlike older algorithms like as CUBIC, which use packet loss as a congestion indicator, BBR analyses congestion by monitoring roundtrip times, resulting in higher, more stable throughput while also lowering latency. It should theoretically be able to run at Kleinrock's optimal operating point of highest delivery rate with the least amount of congestion. This avoids the formation of queues, resulting in the shortest possible time.
+
+## Advantages of TCP-BBR
+
+- It is designed to respond to actual congestion, rather than packet loss. This design enables TCP-BBR to perform better than tradiotional algorithms in wirless and wired-wireless hypbrid networks.
+
+- Service providers can deploy BBR rapidly on the sender side, as there is no need for client support or intermediate network devices.
+
+- BBR has shown significant reductions in latency in last-mile networks that connect users to the internet.
+
+## Evaluation
+
+### 1. Goodput Performance 
+
+The effective amount of data supplied across the network is known as goodput. It's a clear indicator of how well a network is doing. We anticipate a good TCP scheme to transmit as much data as possible while remaining friendly to other TCP flows in terms of network resource use, such as bandwidth.
+
+<img src="https://user-images.githubusercontent.com/60055090/139582934-2d047d88-c329-4c35-8a2d-193e74ec1ad2.png" width="500">
+
+We use the above network to simulate our results. A 10 Mbps error-free link with a 45 ms one-way delay connects the source to a wireless base station. The base station is linked to the target, a wireless mobile node, through a 2 Mbps lossy channel with 1 ms delay. Data is delivered from the source to the destination over a single TCP connection running a long-lived FTP application.
+
+- We first simulate the network with no acutal congestion and just packet loss. Under such a configuration there is almost no congestion. At the wireless bottleneck link, the random link error rate ranges from 0.001% to 10%. The simulation lasts 100 seconds. The sender's goodput is calculated based on the received ACKs.
+
+- We then add VoIP traffic to the same network to produce congestion. VoIP flows transported over UDP have no congestion control mechanism and never backoff hence causing congestion. Simluation is then repeated same as above.
+
+### 2. Fairness
+
+The fairness of TCP is another major issue. Multiple connections in the same TCP scheme must work well together and converge to their respective fair shares of resources(Band Width). We use the fairness index function (7) proposed in <a href="https://arxiv.org/abs/cs/9809099">this paper</a>.
+
+<img src="https://user-images.githubusercontent.com/60055090/139582933-16a80a98-a6d3-431e-8712-1deda13971fb.png" width="500">
+
+We use the above network to simulate our results, in which a total of 20 TCP flows share the same 20Mb bottleneck link. The wired link has bandwidth of 100Mb/s and 45ms delay. The fairness index is caluclated on the bases of 20 total connections running FTP applications. The random link error rate ranges from 0.001% to 10%.
+
+### 3. Friendliness 
+
+A friendly TCP scheme should be able to coexist with other TCP variants and not cause them starvation.
+
+<img src="https://user-images.githubusercontent.com/60055090/139582929-1e931285-d59b-4009-ab89-1de40d5f78d2.png" width="500">
+
+To verify the friendliness of TCP BBRv1 we use the mixed wired wirless network shown above, where TCP BBRv1 coexsists with TCP Cubic. The wired link has bandwidth of 100Mb/s and 45ms delay, and the wireless link has a bandwidth of 20Mbps and 1 ms delay. There are 20 pairs of connections, in which <i>m</i> are TCP BBRv1 and  <i>n</i> are TCP Cubic. The proportion of the TCP schemes in the network are varied by adjusting the values of m and n. Simluation is conducted over a lossy bottleneck link and also a good bottleneck link.
+
+
+
+#### Team members
+- Rohith Saji: 181CO143
+- Sasidhar Swarangi: 181CO245
+- Akhilesh Lade: 181CO130
+
