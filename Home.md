@@ -45,7 +45,8 @@ A friendly TCP scheme should be able to coexist with other TCP variants and not 
 To verify the friendliness of TCP BBRv1 we use the mixed wired wirless network shown above, where TCP BBRv1 coexsists with TCP Cubic. The wired link has bandwidth of 100Mb/s and 45ms delay, and the wireless link has a bandwidth of 20Mbps and 1 ms delay. There are 20 pairs of connections, in which <i>m</i> are TCP BBRv1 and  <i>n</i> are TCP Cubic. The proportion of the TCP schemes in the network are varied by adjusting the values of m and n. Simluation is conducted over a lossy bottleneck link and also a good bottleneck link.
 
 ### Note:
-Evaluated performance using the evaluation procedure from <a href="https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.58.7399&rep=rep1&type=pdf">this paper </a>.
+- Evaluated performance using the evaluation procedure from <a href="https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.58.7399&rep=rep1&type=pdf">this paper </a>.
+- All changes pushed to the master branch.
 
 #### Team members
 - Rohith Saji: 181CO143
