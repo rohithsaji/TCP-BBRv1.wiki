@@ -48,7 +48,7 @@ There is no significant improvement in TCPBBr from TCPNewReno when the bottlenec
 
 - Use this command to run TCPNewReno with 0.001 error rate
 
-`./waf --run "scratch/tcpbbr-goodput --error=0.001 --tcpTypeId=TcpBbr"`
+`./waf --run "scratch/tcpbbr-goodput --error=0.001 --tcpTypeId=TcpNewReno"`
 
 - Use this command to run plotscripts 
 
