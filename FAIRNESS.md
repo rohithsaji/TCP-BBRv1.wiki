@@ -8,6 +8,12 @@ We used Jain's fairness index to measure the fairness of the topology
 
 ![jains fairness index](https://images.slideplayer.com/16/5001862/slides/slide_20.jpg)
 
+credits: https://en.wikipedia.org/wiki/Fairness_measure
+
+Here xi is the throughput for each connection
+
+In our case we are dealing with 20 connections
+
 # 3. Throughput for the topology
 
 Average throughput for the topology flows: 1.19 Mbps
