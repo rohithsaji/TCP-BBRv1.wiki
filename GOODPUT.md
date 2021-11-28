@@ -30,11 +30,30 @@ The following PostReceptionErrorModel error rates have been used(Percent):
 
 ![image](https://user-images.githubusercontent.com/60055090/143763216-fb2c269e-ade7-4f7e-b78c-91fadda142af.png)
 
+
+
+
 ## Conclusion
 
 There is no significant improvement in TCPBBr from TCPNewReno when the bottleneck data rate is low. But, increasing the bottle neck data rate shows TCPBBr performing better than TCPNewReno in lossy wireless network.
 
 
-***
 
-All results can be found at Results/Goodput/
+
+## Commands
+
+- Use this command to run with TCPBbr with 0.001 error rate 
+
+`./waf --run "scratch/tcpbbr-goodput  --error=0.001"`
+
+- Use this command to run TCPNewReno with 0.001 error rate
+
+`./waf --run "scratch/tcpbbr-goodput --error=0.001 --tcpTypeId=TcpBbr"`
+
+- Use this command to run plotscripts 
+
+`gnuplot <name of plot script file>`
+
+***
+- After running tcpbbr-goodput trace files can be found in the goodput-results folder.
+- All plotscripts and results can be found in the Results folder.
