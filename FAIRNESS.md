@@ -6,6 +6,8 @@ Fairness measures or metrics are used in network engineering to determine whethe
 
 We used Jain's fairness index to measure the fairness of the topology
 
-<img src="/home/akhileshlade/Pictures/jains.png">
+![jains fairness index](https://wikimedia.org/api/rest_v1/media/math/render/svg/3f5d23313bfe37e524914f4de9ce1a1597a28f34)
+
+
 
 
