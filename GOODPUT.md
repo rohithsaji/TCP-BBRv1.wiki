@@ -9,8 +9,12 @@ The following PostReceptionErrorModel error rates have been used(Percent):
 - 0.1
 - 0.13
 
+
 ### Note:
 - The error rate in the graphs below do not indicate the total packet loss in the bottleneck link, but only the error induced in the PostReceptionErrorModel. Actual packet loss value was observed to be significantly higher, but this method should help us determine how BBr would perform against New Reno in a lossy wireless network.
+- Different simulations were done for each error rate.
+- The simulations last for 10sec.
+- Average goodput value is noted with the error rate, and plotted with Gnuplot.
 
 ## Configuration 1:
 - Data Rate(Wired links):100
