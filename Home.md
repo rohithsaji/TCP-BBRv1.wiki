@@ -38,10 +38,11 @@ All the configurations are set with ConstantSpeedPropagationDelayModel and Friis
 
 The fairness of TCP is another major issue. Multiple connections in the same TCP scheme must work well together and converge to their respective fair shares of resources(Band Width). We use the fairness index function (7) proposed in <a href="https://arxiv.org/abs/cs/9809099">this paper</a>.
 
-<img src="https://user-images.githubusercontent.com/60055090/139582933-16a80a98-a6d3-431e-8712-1deda13971fb.png" width="500">
-<img src="file:///home/akhileshlade/Pictures/Screenshot%20from%202021-11-28%2012-51-27.png" width="500">
-
-We use the above network to simulate our results, in which a total of 20 TCP flows share the same 20Mb bottleneck link. The wired link has bandwidth of 100Mb/s and 45ms delay. The fairness index is caluclated on the bases of 20 total connections running FTP applications. The random link error rate ranges from 0.001% to 10%.
+We used the below topology to stipulate the results:
+   S------T1- - - - wireless bottleneck - - - -T2-------R
+   T1T2 is defined as T
+   here S and R has 20 senders and 20 recievers respectively with 2Mbps and 10ms 
+   The wireless bottleneck has 54Mbps and 100ms(WIFI_STANDARD_80211a)
 
 ### 3. Friendliness 
 
