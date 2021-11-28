@@ -8,6 +8,8 @@ We used Jain's fairness index to measure the fairness of the topology
 
 ![jains fairness index](https://wikimedia.org/api/rest_v1/media/math/render/svg/3f5d23313bfe37e524914f4de9ce1a1597a28f34)
 
+# Throughput Generated
+
 
 
 
