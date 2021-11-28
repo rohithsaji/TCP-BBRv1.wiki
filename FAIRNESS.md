@@ -8,8 +8,54 @@ We used Jain's fairness index to measure the fairness of the topology
 
 ![jains fairness index](https://wikimedia.org/api/rest_v1/media/math/render/svg/3f5d23313bfe37e524914f4de9ce1a1597a28f34)
 
-# Throughput Generated
+# Throughput for the topology
 
+Average throughput for the topology flows: 1.19 Mbps
 
+Aggregate user-level throughput for flows through Bottleneck: 23.794 Mbps
 
+The throughput for each of the 20 connections is as follows:
 
+Connection number 0:  1.01939 Mbps
+
+Connection number 1:  1.2279 Mbps
+
+Connection number 2:  1.19315 Mbps
+
+Connection number 3:  1.06573 Mbps
+
+Connection number 4:  1.25107 Mbps
+
+Connection number 5:  1.30899 Mbps
+
+Connection number 6:  1.32058 Mbps
+
+Connection number 7:  1.45958 Mbps
+
+Connection number 8:  0.544448 Mbps
+
+Connection number 9:  1.32058 Mbps
+
+Connection number 10: 1.59859 Mbps
+
+Connection number 11: 1.30899 Mbps
+
+Connection number 12: 1.58701 Mbps
+
+Connection number 13: 1.25107 Mbps
+
+Connection number 14: 1.25107 Mbps
+
+Connection number 15: 1.25107 Mbps
+
+Connection number 16: 1.23949 Mbps
+
+Connection number 17: 0.822464 Mbps
+
+Connection number 18: 0.996224 Mbps
+
+Connection number 19: 0.776128 Mbps
+
+# Fairness calculated
+
+The fairness for the bottleneck topology simulation is **0.957** 
