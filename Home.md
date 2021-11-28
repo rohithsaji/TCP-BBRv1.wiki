@@ -19,14 +19,20 @@ TCP BBR (Bottleneck Bandwidth and Round-trip Propagation Time), created by Googl
 ### 1. Goodput Performance 
 
 The effective amount of data supplied across the network is known as goodput. It's a clear indicator of how well a network is doing. We anticipate a good TCP scheme to transmit as much data as possible while remaining friendly to other TCP flows in terms of network resource use, such as bandwidth.
+     
+<p>. . . . . . . . -> Wireless Link</p>
+<p>------- -> Wired Link</p>
+    
+n0--------------n1. . . . . . . . . . . .n2------------n3
 
-<img src="https://user-images.githubusercontent.com/60055090/139582934-2d047d88-c329-4c35-8a2d-193e74ec1ad2.png" width="500">
+We use the above network to simulate our results. Data is delivered from the source to the destination using BulkSendHelper with no MaxBytes limit. Simulation was done with the follow configurations:
 
-We use the above network to simulate our results. A 10 Mbps error-free link with a 45 ms one-way delay connects the source to a wireless base station. The base station is linked to the target, a wireless mobile node, through a 2 Mbps lossy channel with 1 ms delay. Data is delivered from the source to the destination over a single TCP connection running a long-lived FTP application.
+- First we simulate the network with a more drastic bottleneck. Setting the wired link data rate as 100Mbps and delay as 1ms. The wireless link has a data rate of 12 Mbps.
+- Second we simulate the network with a less drastic bottleneck. Setting the wires link data rate at 100Mbps and delay as 1ms. But, increasing the wireless link data rate to 24 Mbps. 
 
-- We first simulate the network with no acutal congestion and just packet loss. Under such a configuration there is almost no congestion. At the wireless bottleneck link, the random link error rate ranges from 0.001% to 10%. The simulation lasts 100 seconds. The sender's goodput is calculated based on the received ACKs.
+All the configurations are set with ConstantSpeedPropagationDelayModel and FriisPropagationLossModel. With the above configurations we test the network with different error rates on the Bottleneck link. But, there is no way to directly set a  particular error rate for wireless networks in ns3(<a href="https://groups.google.com/g/ns-3-users/c/jH3U4iMh0cU/m/zRTYxiI5AAAJ">check here</a>). So to simulate error we have used PostReceptionErrorModel using the attribute ErrorRate.
 
-- We then add VoIP traffic to the same network to produce congestion. VoIP flows transported over UDP have no congestion control mechanism and never backoff hence causing congestion. Simluation is then repeated same as above.
+
 
 ### 2. Fairness
 
