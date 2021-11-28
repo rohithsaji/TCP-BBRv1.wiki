@@ -1,14 +1,14 @@
-## # TCP Fairness
+# 1. TCP Fairness
 Congestion control mechanisms for new network transmission protocols or peer-to-peer applications must interact well with TCP. TCP fairness requires that a new protocol receive a no larger share of the network than a comparable TCP flow. This is important as TCP is the dominant transport protocol on the Internet, and if new protocols acquire unfair capacity they tend to cause problems such as congestion collapse. This was the case with the first versions of RealMedia's streaming protocol: it was based on UDP and was widely blocked at organizational firewalls until a TCP-based version was developed. TCP throughput unfairness over WiFi is a critical problem and needs further investigations.
 
-# Fairness measure
+# 2. Fairness measure
 Fairness measures or metrics are used in network engineering to determine whether users or applications are receiving a fair share of system resources. There are several mathematical and conceptual definitions of fairness.
 
 We used Jain's fairness index to measure the fairness of the topology
 
-![jains fairness index](https://wikimedia.org/api/rest_v1/media/math/render/svg/3f5d23313bfe37e524914f4de9ce1a1597a28f34)
+![jains fairness index](https://images.slideplayer.com/16/5001862/slides/slide_20.jpg)
 
-# Throughput for the topology
+# 3. Throughput for the topology
 
 Average throughput for the topology flows: 1.19 Mbps
 
@@ -56,12 +56,18 @@ Connection number 18: 0.996224 Mbps
 
 Connection number 19: 0.776128 Mbps
 
-# Fairness calculated
+# 4. Fairness calculated
 
-The fairness for the bottleneck topology simulation is **0.957** 
+The fairness we got for the bottleneck topology simulation with TCP BBR is **0.859**
+
+The fairness we got for the bottleneck topology simulation with TCPNewReno is **0.957** 
 
 ## To run the code
 
-use the command
+use this command to run with TCPBbr 
+
+`/waf --run scratch/TCPBbr-fairness.cc `
+
+use this command to run TCPNewReno 
 
 `./waf --run "scratch/TCPBbr-fairness --tcpTypeId=TcpNewReno"`
