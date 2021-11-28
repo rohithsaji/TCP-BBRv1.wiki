@@ -39,7 +39,9 @@ All the configurations are set with ConstantSpeedPropagationDelayModel and Friis
 The fairness of TCP is another major issue. Multiple connections in the same TCP scheme must work well together and converge to their respective fair shares of resources(Band Width). We use the fairness index function (7) proposed in <a href="https://arxiv.org/abs/cs/9809099">this paper</a>.
 
 We used the below topology to stipulate the results:
+
    S------T1- - - - wireless bottleneck - - - -T2-------R
+
    T1T2 is defined as T
    here S and R has 20 senders and 20 recievers respectively with 2Mbps and 10ms 
    The wireless bottleneck has 54Mbps and 100ms(WIFI_STANDARD_80211a)
